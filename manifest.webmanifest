@@ -1,0 +1,9 @@
+{
+  "name": "Life Score",
+  "short_name": "Life Score",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#3b1655",
+  "theme_color": "#3b1655",
+  "icons": []
+}

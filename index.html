@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b1655" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Life Score</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <button class="nav-btn" id="prevDay" aria-label="Previous day">‹</button>
+      <div class="date-block">
+        <div class="weekday" id="weekday">Tuesday</div>
+        <div class="date" id="date">August 18, 2026</div>
+      </div>
+      <button class="nav-btn" id="nextDay" aria-label="Next day">›</button>
+    </header>
+
+    <section class="score-header">
+      <div class="eyebrow">LIFE SCORE</div>
+      <div class="score" id="lifeScore">40%</div>
+      <div class="status" id="status">Rough day</div>
+    </section>
+
+    <section class="radar-wrap">
+      <div class="radar">
+        <div class="rings r1"></div>
+        <div class="rings r2"></div>
+        <div class="rings r3"></div>
+        <div class="rings r4"></div>
+        <div class="axis a1"></div><div class="axis a2"></div>
+        <div class="axis a3"></div><div class="axis a4"></div>
+        <div class="axis a5"></div><div class="axis a6"></div>
+        <div class="axis a7"></div><div class="axis a8"></div>
+        <div class="shape" id="shape"></div>
+        <div class="center-dot"></div>
+
+        <div class="metric m0" data-key="sleep">
+          <div class="metric-title">☾ <span>Sleep</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m1" data-key="energy">
+          <div class="metric-title">ϟ <span>Energy</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m2" data-key="mood">
+          <div class="metric-title">☺ <span>Mood</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m3" data-key="focus">
+          <div class="metric-title">◎ <span>Focus</span></div>
+          <div class="controls"><button data-action="minus">−</button><b>4</b><button data-action="plus">+</button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m4" data-key="productivity">
+          <div class="metric-title">▮ <span>Productivity</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m5" data-key="goals">
+          <div class="metric-title">⚑ <span>Goals</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m6" data-key="health">
+          <div class="metric-title">♡ <span>Health</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+        <div class="metric m7" data-key="social">
+          <div class="metric-title">♣ <span>Social</span></div>
+          <div class="controls"><button class="score-button" type="button"><b>0</b></button></div>
+          <small>/10</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent">
+      <h2>RECENT DAYS</h2>
+      <div class="days" id="recentDays"></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="tab active">✦<span>Today</span></button>
+      <button class="tab">▦<span>Calendar</span></button>
+      <button class="add" id="addDay">+</button>
+      <button class="tab">▥<span>Stats</span></button>
+      <button class="tab">▤<span>Journal</span></button>
+    </nav>
+  </main>
+  <div class="picker-backdrop" id="pickerBackdrop" hidden>
+    <div class="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-title" id="pickerTitle">Choose score</div>
+      <div class="number-grid" id="numberGrid"></div>
+      <button class="picker-cancel" id="pickerCancel" type="button">Cancel</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
